@@ -1,0 +1,51 @@
+@model whey.KhachHangDB.KhachHangRow
+@{
+    ViewData["Title"] = "Thông tin tài khoản";
+    Layout = "~/Views/Shared/LayoutShop.cshtml";
+}
+
+<h2>Thông tin tài khoản</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="Profile" method="post">
+    <div class="mb-3">
+        <label class="form-label">Họ tên</label>
+        <input asp-for="HoTen" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Điện thoại</label>
+        <input asp-for="DienThoai" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Địa chỉ</label>
+        <input asp-for="DiaChi" class="form-control" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Tỉnh/Thành</label>
+            <input asp-for="TinhThanh" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Quận/Huyện</label>
+            <input asp-for="QuanHuyen" class="form-control" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Mã bưu chính</label>
+            <input asp-for="MaBuuChinh" class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+</form>

@@ -1,0 +1,254 @@
+@{
+    Layout = null;
+}
+@using System.Security.Claims
+
+
+<div class="shop-header-right">
+    @if (User?.Identity?.IsAuthenticated == true)
+    {
+        <span>Xin chào, @User.Identity.Name</span>
+        <a href="~/shop/account">Tài khoản</a>
+        <a href="~/Account/Signout">Đăng xuất</a>
+    }
+    else
+    {
+        <a href="~/Account/Login">Đăng nhập</a>
+        <a href="~/Account/SignUp">Đăng ký</a>
+    }
+</div>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Whey Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    <link rel="stylesheet" href="~/Content/site/Shop.css" />
+    @RenderSection("Styles", required: false)
+
+    <style>
+        /* Header */
+        .shop-header {
+            background: #111827;
+            color: #fff;
+            padding: 10px 0;
+        }
+
+            .shop-header .logo {
+                font-size: 26px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .shop-header .logo span {
+                    color: #3b82f6;
+                }
+
+        .shop-search input {
+            border-radius: 999px;
+            padding-left: 16px;
+        }
+
+        .shop-nav a {
+            color: #e5e7eb;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+            .shop-nav a:hover {
+                color: #fff;
+                text-decoration: none;
+            }
+
+        .shop-icon-links a {
+            color: #e5e7eb;
+            margin-left: 18px;
+            font-weight: 500;
+        }
+
+            .shop-icon-links a:hover {
+                color: #fff;
+            }
+
+        /* Slider giả */
+        .hero-banner {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+            .hero-banner img {
+                width: 100%;
+                display: block;
+            }
+
+        /* Danh mục nổi bật */
+        .section-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 30px 0 20px;
+            text-transform: uppercase;
+        }
+
+        .category-badge {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .category-badge .circle {
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                overflow: hidden;
+                margin: 0 auto 8px;
+                background: #111827;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .category-badge img {
+                max-width: 80%;
+                max-height: 80%;
+            }
+
+        /* Grid sản phẩm */
+        .product-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            transition: transform .15s ease, box-shadow .15s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+            .product-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0,0,0,.08);
+            }
+
+            .product-card img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+            }
+
+        .product-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            min-height: 38px;
+        }
+
+        .product-price {
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .product-old-price {
+            font-size: 13px;
+            text-decoration: line-through;
+            color: #9ca3af;
+            margin-left: 6px;
+        }
+
+        .product-discount {
+            font-size: 12px;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 8px;
+            margin-left: 6px;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .btn-add-cart {
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="shop-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-3 d-flex align-items-center mb-2 mb-md-0">
+                    <div class="logo">
+                        <img src="~/Content/site/whey-logo.png" alt="logo" style="height:32px;" />
+                        <span>Whey</span>Store
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="col-md-5 mb-2 mb-md-0">
+                    <form class="shop-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Tìm sản phẩm, thương hiệu..." />
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Menu phải -->
+                <div class="col-md-4 d-flex justify-content-md-end">
+                    <nav class="shop-nav d-none d-md-flex align-items-center">
+                        <a href="~/shop">Danh mục</a>
+                        <a href="#">Showroom</a>
+                        <a href="#">Giới thiệu</a>
+                    </nav>
+
+                    <div class="shop-icon-links d-flex align-items-center ms-3">
+                        <a href="#"><i class="fa fa-heart"></i> Yêu thích</a>
+                        <a href="#"><i class="fa fa-user"></i> Tài khoản</a>
+                        <a href="#"><i class="fa fa-shopping-cart"></i> Giỏ hàng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BODY -->
+    <main class="py-3">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="mt-5 py-4" style="background:#111827; color:#9ca3af;">
+        <div class="container text-center">
+      
+        </div>
+    </footer>
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

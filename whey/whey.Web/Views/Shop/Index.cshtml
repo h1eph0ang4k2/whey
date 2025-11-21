@@ -1,0 +1,136 @@
+@model IEnumerable<whey.SanPhamDB.SanPhamRow>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    Layout = "~/Views/Shared/LayoutShop.cshtml";
+}
+
+<div class="container my-4">
+
+    <!-- BANNER -->
+    <div class="row mb-4">
+        <div class="col-lg-8 mb-3 mb-lg-0">
+            <div class="hero-banner">
+                <img src="~/Content/site/banner-main.jpg" alt="Banner chính" />
+            </div>
+        </div>
+        <div class="col-lg-4 d-flex flex-column">
+            <div class="hero-banner mb-3">
+                <img src="~/Content/site/banner-right-1.jpg" alt="Banner phụ 1" />
+            </div>
+            <div class="hero-banner">
+                <img src="~/Content/site/banner-right-2.jpg" alt="Banner phụ 2" />
+            </div>
+        </div>
+    </div>
+
+    <!-- DANH MỤC NỔI BẬT -->
+    <h2 class="section-title">Danh mục nổi bật</h2>
+
+    <div class="row justify-content-center mb-4">
+        <!-- các category badge giữ nguyên như bạn đang có -->
+        ...
+    </div>
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <h2 class="section-title">Sản phẩm nổi bật</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-6 col-md-3 mb-4">
+                <div class="product-card">
+                    <a href="~/shop/detail/@item.MaSp">
+                        @if (!string.IsNullOrEmpty(item.AnhSp))
+                        {
+                            <img class="product-img" src="~/upload/@item.AnhSp" alt="@item.TenSp" />
+                        }
+                        else
+                        {
+                            <img class="product-img" src="~/Content/site/no-image.png" alt="@item.TenSp" />
+                        }
+                </a>
+
+                <div class="product-body">
+                    <div class="product-name">
+                        <a href="~/shop/detail/@item.MaSp">
+                            @item.TenSp
+                        </a>
+                    </div>
+
+                    <div>
+                        <span class="product-price">
+                            @(item.GiaKhuyenMai.HasValue
+                                                        ? item.GiaKhuyenMai.Value.ToString("#,0")
+                                                        : item.GiaBan?.ToString("#,0")) đ
+                        </span>
+
+                        @if (item.GiamGia > 0)
+                            {
+                                <span class="product-old-price">@item.GiaBan?.ToString("#,0") đ</span>
+                                <span class="product-discount">-@item.GiamGia %</span>
+                            }
+                        </div>
+
+                        <div class="product-footer mt-2">
+                            <span class="product-category">@item.DanhMucSanPham</span>
+                            <button class="btn btn-sm btn-primary btn-add-cart">
+                                <i class="fa fa-cart-plus"></i> Thêm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
+
+<h2 class="section-title">Sản phẩm nổi bật</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-6 col-md-3 mb-4">
+            <div class="product-card">
+                <a href="~/shop/detail/@item.MaSp">
+                    @if (!string.IsNullOrEmpty(item.AnhSp))
+                    {
+                        <img src="~/upload/@item.AnhSp" alt="@item.TenSp" />
+                    }
+                    else
+                    {
+                        <img src="~/Content/site/no-image.png" alt="@item.TenSp" />
+                    }
+                </a>
+
+                <div class="product-body">
+                    <div class="product-name">
+                        <a href="~/shop/detail/@item.MaSp" style="color:#111827; text-decoration:none;">
+                            @item.TenSp
+                        </a>
+                    </div>
+
+                    <div>
+                        <span class="product-price">
+                            @(item.GiaKhuyenMai.HasValue? item.GiaKhuyenMai.Value.ToString("#,0") : item.GiaBan?.ToString("#,0")) đ
+                        </span>
+
+                        @if (item.GiamGia > 0)
+                        {
+                            <span class="product-old-price">@item.GiaBan?.ToString("#,0") đ</span>
+                            <span class="product-discount">-@item.GiamGia %</span>
+                        }
+                    </div>
+
+                    <div class="product-footer mt-2">
+                        <span>@item.DanhMucSanPham</span>
+                        <button class="btn btn-sm btn-primary btn-add-cart">
+                            <i class="fa fa-cart-plus"></i> Thêm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

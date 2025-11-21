@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "whey.Web", "whey\whey.Web\whey.Web.csproj", "{D7F183E9-19AB-41E4-817A-8CE4EE40FE42}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D7F183E9-19AB-41E4-817A-8CE4EE40FE42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7F183E9-19AB-41E4-817A-8CE4EE40FE42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7F183E9-19AB-41E4-817A-8CE4EE40FE42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7F183E9-19AB-41E4-817A-8CE4EE40FE42}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0753D129-2853-4BD9-80A4-6373ADC6271C}
+	EndGlobalSection
+EndGlobal

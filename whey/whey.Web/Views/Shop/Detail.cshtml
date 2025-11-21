@@ -1,0 +1,39 @@
+@model whey.SanPhamDB.SanPhamRow
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@Model.TenSp - Whey Store</title>
+</head>
+<body>
+    <p><a href="~/shop">← Quay lại danh sách</a></p>
+
+    <h1>@Model.TenSp</h1>
+
+    <div>
+        @if (!string.IsNullOrEmpty(Model.AnhSp))
+        {
+            <img src="~/upload/@Model.AnhSp" alt="@Model.TenSp" style="max-width:300px;" />
+        }
+    </div>
+
+    <p>Giá: @(Model.GiaBan?.ToString("#,0") ?? "0") đ</p>
+
+    @if (Model.GiamGia > 0)
+    {
+        <p>Giảm: @Model.GiamGia %</p>
+        <p>Giá KM: @Model.GiaKhuyenMai?.ToString("#,0") đ</p>
+    }
+
+    <h3>Mô tả</h3>
+    <p>@Model.MoTa</p>
+
+    <p>Danh mục: @Model.DanhMucSanPham</p>
+    <p>Nhà cung cấp: @Model.TenNhaCungCap</p>
+</body>
+</html>

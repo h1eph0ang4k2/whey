@@ -1,0 +1,63 @@
+@model string
+@using whey.Common
+@using System
+@inject ITextLocalizer Localizer
+
+@{
+    var isLoggedIn = User?.Identity?.IsAuthenticated == true;
+
+    // Model là returnUrl (có thể null)
+    var returnUrl = string.IsNullOrWhiteSpace(Model) ? Url.Content("~/") : Model;
+    var encodedReturnUrl = Uri.EscapeDataString(returnUrl);
+
+    ViewData["Title"] = AccessDeniedViewTexts.PageTitle.ToString(Localizer);
+    ViewData["PageId"] = "AccessDenied";
+    Layout = isLoggedIn
+        ? "~/Views/Shared/_Layout.cshtml"
+        : "~/Views/Shared/_LayoutNoNavigation.cshtml";
+}
+
+<div class="page-content">
+    <div class="message">
+        <table>
+            <tr>
+                <td style="width:200px;">
+                    <i class="fa fa-times-circle text-red" style="font-size:180px;"></i>
+                </td>
+                <td>
+                    <h1>@AccessDeniedViewTexts.PageTitle.ToString(Localizer)</h1>
+                    <h3>
+                        @(isLoggedIn
+                                                ? AccessDeniedViewTexts.LackPermissions.ToString(Localizer)
+                                                : AccessDeniedViewTexts.NotLoggedIn.ToString(Localizer))
+                    </h3>
+
+                    @if (isLoggedIn)
+                    {
+                        <!-- Cho phép đổi tài khoản: chuyển về trang Login, giữ nguyên returnUrl -->
+                        <a class="redirect"
+                           href="~/Account/Login?returnUrl=@encodedReturnUrl">
+                            @AccessDeniedViewTexts.ClickToChangeUser.ToString(Localizer)
+                        </a>
+                        <!-- (tuỳ chọn) nút Đăng xuất thẳng -->
+                        <span style="margin:0 8px;">·</span>
+                        <a class="redirect" href="~/Account/Signout?returnUrl=@encodedReturnUrl">Đăng xuất</a>
+                    }
+                    else
+                    {
+                        <a class="redirect"
+                           href="~/Account/Login?returnUrl=@encodedReturnUrl">
+                            @AccessDeniedViewTexts.ClickToLogin.ToString(Localizer)
+                        </a>
+                    }
+
+                    <div class="date-time">
+                        @(isLoggedIn ? (User?.Identity?.Name + " - ") : "")
+                        @DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                    </div>
+                    <div class="clear"></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

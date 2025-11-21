@@ -1,0 +1,14 @@
+﻿export const AdministrationNS: "whey.Administration" = "whey.Administration";
+export const nsAdministration: "whey.Administration." = "whey.Administration.";
+export const DanhMucSanPhamDBNS: "whey.DanhMucSanPhamDB" = "whey.DanhMucSanPhamDB";
+export const nsDanhMucSanPhamDB: "whey.DanhMucSanPhamDB." = "whey.DanhMucSanPhamDB.";
+export const KhachHangDBNS: "whey.KhachHangDB" = "whey.KhachHangDB";
+export const nsKhachHangDB: "whey.KhachHangDB." = "whey.KhachHangDB.";
+export const MembershipNS: "whey.Membership" = "whey.Membership";
+export const nsMembership: "whey.Membership." = "whey.Membership.";
+export const NhaCungCapDBNS: "whey.NhaCungCapDB" = "whey.NhaCungCapDB";
+export const nsNhaCungCapDB: "whey.NhaCungCapDB." = "whey.NhaCungCapDB.";
+export const SanPhamDBNS: "whey.SanPhamDB" = "whey.SanPhamDB";
+export const nsSanPhamDB: "whey.SanPhamDB." = "whey.SanPhamDB.";
+export const ShiperDBNS: "whey.ShiperDB" = "whey.ShiperDB";
+export const nsShiperDB: "whey.ShiperDB." = "whey.ShiperDB.";
